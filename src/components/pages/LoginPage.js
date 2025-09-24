@@ -30,6 +30,13 @@ function LoginPage() {
   async function handleSubmit(e) {
     e.preventDefault();
 
+    const { email, password } = values;
+
+    if (!email || !password) {
+      setError("모든 필드를 입력해주세요.");
+      return;
+    }
+
     try {
       setLoading(true);
       setError(null);
