@@ -31,6 +31,18 @@ function RegisterPage() {
   async function handleSubmit(e) {
     e.preventDefault();
 
+    const { name, email, password, passwordRepeat } = values;
+
+    if (!name || !email || !password || !passwordRepeat) {
+      setError("모든 필드를 입력해주세요.");
+      return;
+    }
+
+    if (password !== passwordRepeat) {
+      setError("비밀번호가 일치하지 않습니다.");
+      return;
+    }
+
     try {
       setLoading(true);
       setError(null);
