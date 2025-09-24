@@ -8,6 +8,7 @@ import Button from "../Button";
 import Link from "next/link";
 import HorizontalRule from "../HorizontalRule";
 import styles from "./RegisterPage.module.css";
+import { authService } from "@/lib/authServide";
 
 function RegisterPage() {
   const [values, setValues] = useState({
@@ -31,28 +32,23 @@ function RegisterPage() {
   async function handleSubmit(e) {
     e.preventDefault();
 
+    const { name, email, password, passwordRepeat } = values;
+
+    if (!name || !email || !password || !passwordRepeat) {
+      setError("모든 필드를 입력해주세요.");
+      return;
+    }
+
+    if (password !== passwordRepeat) {
+      setError("비밀번호가 일치하지 않습니다.");
+      return;
+    }
+
     try {
       setLoading(true);
       setError(null);
 
-      const res = await fetch(
-        "https://learn.codeit.kr/api/link-service/users",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: values.name,
-            email: values.email,
-            password: values.password,
-          }),
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error("회원가입 실패");
-      }
-
-      const data = await res.json();
+      const data = await authService.register(name, email, password);
       console.log("회원가입 성공:", data);
 
       router.push("/login");

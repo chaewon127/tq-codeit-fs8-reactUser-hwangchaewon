@@ -8,6 +8,7 @@ import Button from "../Button";
 import HorizontalRule from "../HorizontalRule";
 import Link from "next/link";
 import styles from "./LoginPage.module.css";
+import { authService } from "@/lib/authServide";
 
 function LoginPage() {
   const [values, setValues] = useState({
@@ -41,29 +42,7 @@ function LoginPage() {
       setLoading(true);
       setError(null);
 
-      const res = await fetch(
-        "https://learn.codeit.kr/api/link-service/auth/login",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify({
-            email: values.email,
-            password: values.password,
-          }),
-        }
-      );
-
-      if (!res.ok) {
-        throw new Error("로그인 실패");
-      }
-
-      let data = null;
-      try {
-        data = await res.json();
-      } catch (err) {
-        console.warn("JSON 응답이 비어있습니다");
-      }
+      const data = await authService.login(email, password);
       console.log("로그인 성공", data);
 
       router.push("/me");
